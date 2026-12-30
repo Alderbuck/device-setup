@@ -1,7 +1,7 @@
 # Alderbuck Energy - connect this PC to your alderbuck.com account
 # Joins the PC to Microsoft Entra ID, which also enrolls it in Rippling, then turns off automatic sign-in.
 # Safe to run again. It never asks for, reads or stores a password.
-$Url         = 'https://alderbuck.github.io/device-setup/join.ps1'
+# Run in Terminal (Admin):  irm https://alderbuck.github.io/device-setup/join.ps1 | iex
 $WaitMinutes = 20
 $Winlogon    = 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon'
 $Log         = Join-Path $env:PUBLIC 'Documents\alderbuck-device-setup.log'
@@ -27,12 +27,12 @@ function Disable-AutoLogin {
 
 $admin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole('Administrators')
 if (-not $admin) {
-    Write-Host 'Windows will ask for permission to make changes. Choose Yes.'
-    try { Start-Process powershell.exe -Verb RunAs -ArgumentList "-NoProfile -ExecutionPolicy Bypass -Command `"irm $Url | iex`"" }
-    catch { Read-Host 'Permission was not given, so nothing was changed. Press Enter to close' | Out-Null }
+    Write-Host 'This needs an administrator window. Nothing was changed.' -ForegroundColor Yellow
+    Write-Host 'Right-click the Start button, choose Terminal (Admin), choose Yes, then paste the same line there.' -ForegroundColor Yellow
     return
 }
 
+$Host.UI.RawUI.WindowTitle = 'Alderbuck device setup'
 Say 'Alderbuck device setup' Cyan
 $edition = (Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion').EditionID
 $os = (Get-CimInstance Win32_OperatingSystem).Caption
