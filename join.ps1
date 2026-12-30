@@ -56,7 +56,7 @@ if (Test-Joined) {
     Start-Process 'ms-device-enrollment:?mode=aadj'
     $stop = (Get-Date).AddMinutes($WaitMinutes)
     while (-not (Test-Joined)) {
-        if ((Get-Date) -gt $stop) { Finish 'The PC was not joined in time. Nothing else was changed. Run this again, or contact Alderbuck IT.' Yellow }
+        if ((Get-Date) -gt $stop) { Finish 'The PC was not joined in time. Nothing else was changed. Run this again, or contact the IT Administrator.' Yellow }
         Start-Sleep -Seconds 5
     }
     Say 'Connected to Entra ID.' Green
@@ -66,7 +66,7 @@ Say 'Checking device management (up to 3 minutes)...'
 $stop = (Get-Date).AddMinutes(3)
 while (-not ($mdm = Get-Mdm) -and (Get-Date) -lt $stop) { Start-Sleep -Seconds 5 }
 if ($mdm) { Say "Enrolled in: $(($mdm.ProviderID | Select-Object -Unique) -join ', ')" Green }
-else { Say 'Device management has not shown up yet. Tell Alderbuck IT, and include this message.' Yellow }
+else { Say 'Device management has not shown up yet. Tell the IT Administrator, and include this message.' Yellow }
 
 Disable-AutoLogin
 Say ''
