@@ -11,4 +11,4 @@ irm https://alderbuck.github.io/device-setup/join.ps1 | iex
 
 The script opens the Microsoft sign-in for joining the PC, waits for the join to finish, then turns off automatic sign-in. It never asks for, reads or stores a password.
 
-For Alderbuck Energy staff. Run it only when the IT Administrator has asked you to.
+For Alderbuck Energy staff. Run it only when Alderbuck IT has asked you to.
